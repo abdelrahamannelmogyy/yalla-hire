@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yalla Hire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Yalla Hire: a job-search system for engineers looking for work abroad. It finds companies and recruiters, writes honest messages, prepares every interview and tracks every reply. Designed and built by Abdelrahman Elmogy.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a dark product page that wears the app's own colours (Italia green, a warm gold), screenshots in browser frames, alternating feature rows. */
+:root{
+  --bg:#0b1118; --bg2:#111a24; --panel:#152130; --line:#22344a; --ink:#e8eef5; --mute:#94a6ba; --dim:#6b7f95;
+  --green:#2fbf78; --green-ink:#06170f; --gold:#e2ac4a; --gold-ink:#16110a; --red:#e2525f; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  --wrap:1160px; color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f5f7f4; --bg2:#ffffff; --panel:#ffffff; --line:#d7dfd8; --ink:#12201a; --mute:#4c5f57; --dim:#71847b;
+  --green:#14894f; --green-ink:#ffffff; --gold:#a8731a; --gold-ink:#ffffff; --red:#c03343; --shadow:0 18px 44px rgba(20,40,30,.14); color-scheme:light } }
+:root[data-theme="light"]{ --bg:#f5f7f4; --bg2:#ffffff; --panel:#ffffff; --line:#d7dfd8; --ink:#12201a; --mute:#4c5f57; --dim:#71847b;
+  --green:#14894f; --green-ink:#ffffff; --gold:#a8731a; --gold-ink:#ffffff; --red:#c03343; --shadow:0 18px 44px rgba(20,40,30,.14); color-scheme:light }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--green)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1}
+h3{font-size:21px;line-height:1.25}
+p{margin:0}
+.eyebrow{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+.tri{height:4px;background:linear-gradient(90deg,#1f9d55 0 33.3%,#eef2ee 33.3% 66.6%,#d23b47 66.6%)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav{display:flex;align-items:center;gap:18px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 17px var(--display)}
+.brand .logo{border-radius:8px}
+.brand .tile{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 16px var(--display);color:#fff;background:linear-gradient(90deg,#1f9d55 0 34%,#f3f5f2 34% 66%,#d23b47 66%)}
+.brand .tile span{color:#0d1a14;text-shadow:0 0 2px #fff}
+.nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500}.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.btn.sm{padding:8px 12px;font-size:13.5px}
+@media (max-width:820px){.nav nav{display:none}.nav .btn.sm{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:56px 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;margin:14px 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--green)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.route{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg2)}
+.route .lab{font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:14px;background:var(--panel)}
+.cc{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:6px;background:var(--gold);color:var(--gold-ink);font:700 11.5px var(--mono)}
+.route small{display:block;margin-top:10px;color:var(--dim);font-size:13px}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.frame .bar span{margin-left:10px;font:500 12px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame a{display:block}
+@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+
+/* numbers */
+.stats{border-block:1px solid var(--line);background:var(--bg2)}
+.stats .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-block:22px}
+.stat b{display:block;font:700 clamp(26px,3vw,36px)/1.1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat span{font-size:13.5px;color:var(--mute)}
+.stat.zero b{color:var(--green)}
+@media (max-width:820px){.stats .row{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.zero{grid-column:1/-1}}
+
+section.block{padding-block:84px}
+.head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
+
+/* story */
+.story .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.story p+p{margin-top:16px}
+.story .txt{font-size:17.5px;color:var(--ink);max-width:62ch}
+.pains{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.pains li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg2);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.pains .x{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono);color:var(--red);border:1px solid var(--red)}
+.pains b{display:block;font-weight:600}.pains span{color:var(--mute);font-size:14.5px}
+@media (max-width:900px){.story .grid{grid-template-columns:1fr}}
+
+/* the flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s;list-style:none;margin:0;padding:0}
+.flow li{counter-increment:s;border-top:3px solid var(--line);padding-top:14px}
+.flow li::before{content:counter(s);font:700 13px var(--mono);color:var(--green);display:block;margin-bottom:6px}
+.flow li.click{border-top-color:var(--green)}
+.flow b{display:block;font:700 17px var(--display)}.flow span{color:var(--mute);font-size:14px}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+/* features */
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:44px;border-top:1px solid var(--line)}
+.feat:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat:nth-of-type(even) .copy{order:2}
+.feat .copy{display:grid;gap:14px}
+.feat .copy p{color:var(--mute)}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:15px}
+.feat li::before{content:"";width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--green)}
+.feat .tag{font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.shot.narrow{max-width:420px;margin-inline:auto}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.15fr);gap:16px;align-items:end}
+@media (max-width:900px){.feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:24px}.feat:nth-of-type(even) .copy{order:0}}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+
+/* honesty */
+.honest{background:var(--bg2);border-block:1px solid var(--line)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.rules li{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.rules b{font:700 16.5px var(--display)}.rules span{color:var(--mute);font-size:14.5px}
+.rules code{font:500 13px var(--mono);color:var(--gold)}
+@media (max-width:900px){.rules{grid-template-columns:1fr}}
+
+/* build */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1.4fr);gap:12px;align-items:center;margin-bottom:34px}
+.node{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2);display:grid;gap:4px;align-content:start}
+.node b{font:700 15px var(--display)}.node span{font-size:13.5px;color:var(--mute)}
+.node.core{border-color:var(--green)}
+.arrow{align-self:center;font:700 18px var(--mono);color:var(--dim)}
+.outs{display:grid;gap:8px}
+.outs .node{padding:10px 12px}
+@media (max-width:900px){.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;list-style:none;margin:0;padding:0}
+.notes li{padding-block:12px;border-bottom:1px solid var(--line);font-size:15px}
+.notes b{display:block;font-weight:600}.notes span{color:var(--mute)}
+@media (max-width:820px){.notes{grid-template-columns:1fr}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font:500 13px var(--mono);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mute)}
+.pair-note{margin-top:28px;border-left:3px solid var(--gold);padding:12px 16px;background:var(--bg2);border-radius:0 12px 12px 0;color:var(--mute);max-width:820px}
+.pair-note b{color:var(--ink)}
+
+/* product */
+.product .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2);display:grid;gap:10px;align-content:start}
+.plan.now{border-color:var(--green)}
+.plan .state{font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.plan.now .state{color:var(--green)}
+.plan ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px;display:grid;gap:4px}
+@media (max-width:900px){.product .grid{grid-template-columns:1fr}}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.who span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;background:var(--panel)}
+
+/* contact */
+.contact{padding-block:84px;border-top:1px solid var(--line)}
+.contact .box{border:1px solid var(--green);border-radius:22px;padding:clamp(22px,4vw,42px);background:var(--bg2);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.contact .lines{display:grid;gap:10px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);min-width:0}
+.line span{font:500 14px var(--mono);overflow-wrap:anywhere;min-width:0}
+.line a{white-space:nowrap;font-weight:600;font-size:14px;text-decoration:none}
+@media (max-width:820px){.contact .box{grid-template-columns:1fr}}
+footer{padding-block:28px 40px;color:var(--dim);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="tri" aria-hidden="true"></div>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#top"><img class="logo" src="logo.svg" alt="" width="30" height="30">Yalla Hire</a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#features">Features</a><a href="#honesty">Honesty</a><a href="#build">Under the hood</a><a href="#product">For job seekers</a></nav>
+  <a class="btn sm primary" href="demo.html">Live demo</a><a class="btn sm" href="https://abdelrahamannelmogyy.github.io/#cs-studio">Portfolio</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">Yalla Hire · built by Abdelrahman Elmogy</div>
+    <h1>Run your job search like a <em>data pipeline</em>.</h1>
+    <p class="lead">Yalla Hire finds companies and recruiters, writes honest personal messages, prepares every interview and tracks every reply. It runs on your own computer, and nothing is sent until you press Send.</p>
+    <div class="cta"><a class="btn primary" href="demo.html">Try the live demo</a><a class="btn" href="#how">See how it works</a></div>
+    <div class="route" aria-label="Example of today's route">
+      <div class="lab">Today's route</div>
+      <div class="chips"><span class="chip"><span class="cc">IT</span>Italy · WhatsApp</span><span class="chip"><span class="cc">AE</span>UAE · Emails</span><span class="chip"><span class="cc">US</span>USA · Vacancies</span><span class="chip"><span class="cc">QA</span>Qatar · Recruiters</span></div>
+      <small>Four batches a day, each with its own region. Tomorrow every batch moves to the next country in the list.</small>
+    </div>
+  </div>
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Yalla Hire · Today</span></div>
+    <a href="as-today.webp" target="_blank" rel="noopener"><img src="as-today.webp" width="1600" height="1000" alt="The Today page: a plan for the day with an interview to prepare, replies to answer and new companies to contact, and below it the four daily batches with their regions."></a></div>
+</div></section>
+
+<div class="stats"><div class="wrap row">
+  <div class="stat"><b>22</b><span>workspaces in one app</span></div>
+  <div class="stat"><b>57</b><span>message templates</span></div>
+  <div class="stat"><b>191</b><span>unit tests</span></div>
+  <div class="stat"><b>797</b><span>browser checks</span></div>
+  <div class="stat zero"><b>0</b><span>messages sent without your click</span></div>
+</div></div>
+
+<section class="block story"><div class="wrap grid">
+  <div class="head" style="margin:0">
+    <div class="eyebrow">Why I built it</div>
+    <h2>Looking for work abroad is six jobs at once.</h2>
+    <div class="txt">
+      <p>In November 2026 I started looking for data engineering roles in Italy and the Gulf from Cairo. The work was scattered across job boards, company websites, spreadsheets of contacts, WhatsApp, Gmail, several versions of my CV and loose interview notes.</p>
+      <p>I am a Data &amp; Automation Engineer, so I treated it like any messy process at work: find where the time goes, then build one system with clean inputs, clear steps and a record of everything. Yalla Hire is that system (it started as my private tool, Application Studio). I use it every day in my own search.</p>
+    </div>
+  </div>
+  <ul class="pains" aria-label="The problems it solves">
+    <li><span class="x">1</span><div><b>Leads everywhere, list nowhere</b><span>Jobs, companies and recruiters spread over a dozen sites and tabs.</span></div></li>
+    <li><span class="x">2</span><div><b>Generic messages</b><span>The same text to every company, so nobody answers.</span></div></li>
+    <li><span class="x">3</span><div><b>AI that invents things</b><span>Writing tools happily add experience and numbers you do not have.</span></div></li>
+    <li><span class="x">4</span><div><b>Forgotten follow-ups</b><span>Most replies come after the second message, and it never gets sent.</span></div></li>
+    <li><span class="x">5</span><div><b>Interviews prepared in a rush</b><span>Times in another zone, no plan, no practice for live coding.</span></div></li>
+  </ul>
+</div></section>
+
+<section class="block" id="how" style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="eyebrow">How it works</div><h2>One flow, from the first search to the thank-you message.</h2></div>
+  <ol class="flow">
+    <li><b>Find</b><span>Job boards, imports and a web search with Claude, with only the contacts each company publishes.</span></li>
+    <li><b>Choose</b><span>Today's matches with a fit score, its reasons and its gaps. You pick the companies.</span></li>
+    <li><b>Write</b><span>A personal message per company, checked for honesty and scored for quality.</span></li>
+    <li class="click"><b>Send</b><span>You read it and press Send. Gmail or WhatsApp confirms it, then it counts.</span></li>
+    <li><b>Follow up</b><span>Replies are sorted for you, and follow-ups come up on the right day.</span></li>
+    <li><b>Prepare</b><span>Each interview gets a room: plan, practice, a mock interview and notes.</span></li>
+  </ol>
+</div></section>
+
+<section class="block" id="features" style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="eyebrow">Features</div><h2>What it does, screen by screen.</h2><p class="lead">All screenshots use sample companies. The app runs on Windows and opens in the browser, and the phone version works over your Wi-Fi with a PIN.</p></div>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Daily routine</span><h3>Today's 4 batches</h3>
+      <p>Every day has four batches: WhatsApp, Emails, Vacancies and Recruiters, each in its own region. The regions rotate through your list, so a skipped day never skips a country.</p>
+      <ul><li>Change one batch's region for today, or the whole list and the daily numbers.</li><li>Choose the method per batch, for example "No vacancy: believe in me" or "Find me a role".</li><li>Each card has three steps: Find, Review and choose, Write and send.</li><li>Counters fill up from what you actually did today.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>Today · 4 batches</span></div><a href="as-batches.webp" target="_blank" rel="noopener"><img src="as-batches.webp" width="1400" height="699" alt="Four batch cards, WhatsApp in Italy, Emails in the UAE, Vacancies in the USA and Recruiters in Qatar, each with a counter, a region, a method and three steps."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Search</span><h3>Find with Claude, with proof</h3>
+      <p>A web search tells Claude what you need from it: WhatsApp numbers, emails, careers pages and vacancies, or recruiters, as a preference or a must have.</p>
+      <ul><li>A number counts as WhatsApp only when the company's own page shows it as WhatsApp.</li><li>Every contact keeps the page it was found on. Nothing is guessed from a name pattern.</li><li>The cost is shown before every search, and a monthly limit stops it.</li><li>A "Last search" card shows how the search ended, even after you leave the page.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>Find companies · Search with Claude</span></div><a href="as-search.webp" target="_blank" rel="noopener"><img src="as-search.webp" width="1400" height="695" alt="The search form with Qatar as the country and WhatsApp numbers and Emails ticked as Must have."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Writing</span><h3>Messages that pass a quality check</h3>
+      <p>Each message is written from the company's own facts and your verified profile. Before you send it, the app checks it.</p>
+      <ul><li>A 5-point quality score: a named person, something specific, one real result, one clear ask, the right length.</li><li>Honesty checks block invented claims before they leave your computer.</li><li>57 templates in 7 groups, from a vacancy application to a short WhatsApp introduction.</li><li>An Arabic reading copy on request. Italian texts are flagged for a native read.</li></ul></div>
+    <div class="frame shot narrow"><div class="bar"><i></i><i></i><i></i><span>Message Studio</span></div><a href="as-studio.webp" target="_blank" rel="noopener"><img src="as-studio.webp" width="703" height="939" alt="A message to a named HR manager at a sample freight company, with Checks passed and Quality 5 of 5, Strong."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Matches</span><h3>Today's matches, honest about the gaps</h3>
+      <p>New jobs and companies wait in one list until you decide. Each one shows how to reach them, why it fits and what is missing.</p>
+      <ul><li>Fit score with its reasons and its gaps, labelled as a guide, never a promise.</li><li>Filters by how to reach them, type, fit, date, region and source.</li><li>Visa notes for Italy jobs: remote, relocation, or an employer permit needed.</li><li>One click adds a company to your list, or dismisses it.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>Find companies · Today's matches</span></div><a href="as-matches.webp" target="_blank" rel="noopener"><img src="as-matches.webp" width="1600" height="1000" alt="Today's matches with filters and two sample jobs, each with a fit score, the reasons it fits and its gaps."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Interviews</span><h3>A room for every interview</h3>
+      <p>When a company invites you, the interview gets its own room with everything in one place.</p>
+      <ul><li>The time in Cairo and in their time zone, with a countdown.</li><li>A prep plan in four parts: get ready, the day before, on the day, after.</li><li>One click to the right practice, the playbook or a mock interview set for that company.</li><li>Notes, the questions they asked, and a thank-you message to send yourself.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>My interviews · Example Analytics</span></div><a href="as-interview.webp" target="_blank" rel="noopener"><img src="as-interview.webp" width="1600" height="1000" alt="An interview room for a sample company with the date in Cairo time and their time, a countdown and the preparation plan."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Practice</span><h3>Coding practice that teaches</h3>
+      <p>11 SQL and 12 Python problems like a data engineer live assessment run on your computer and are checked on the spot.</p>
+      <ul><li>A short lesson for every problem, and what to say out loud.</li><li>When the answer is wrong, the app explains the likely mistake in plain words.</li><li>A Claude tutor gives hints without handing over the answer.</li><li>A mock interviewer coaches each answer and rewrites it in your voice, with only your true facts.</li></ul></div>
+    <div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>Coding practice · SQL</span></div><a href="as-practice.webp" target="_blank" rel="noopener"><img src="as-practice.webp" width="1600" height="1000" alt="A SQL problem with its tables, a query that forgot to filter completed orders, and the teacher explaining the missing status filter."></a></div>
+  </article>
+
+  <article class="feat">
+    <div class="copy"><span class="tag">Calm</span><h3>The big picture, also on your phone</h3>
+      <p>My overview answers three questions in one screen: where you stand, what is moving, and what needs you. Details open only when you ask.</p>
+      <ul><li>A "Nothing forgotten" check: backups, Gmail, approved messages not sent, old matches.</li><li>Phone access over your Wi-Fi or Tailscale, protected by a PIN.</li><li>A bottom bar on the phone: Today, Overview, Review, Replies, Menu.</li><li>Open in WhatsApp starts the chat on the phone with the text ready.</li></ul></div>
+    <div class="pair"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>My overview</span></div><a href="as-overview.webp" target="_blank" rel="noopener"><img src="as-overview.webp" width="1600" height="1000" alt="My overview: one sentence about where things stand and three cards, Where you stand, What is moving, What needs you."></a></div>
+      <div class="frame"><a href="as-phone.webp" target="_blank" rel="noopener"><img src="as-phone.webp" width="780" height="1688" alt="The same overview on a phone, with the bottom bar."></a></div></div>
+  </article>
+</div></section>
+
+<section class="block honest" id="honesty"><div class="wrap">
+  <div class="head"><div class="eyebrow">Honest by design</div><h2>Rules the app keeps, even when you are tired.</h2><p class="lead">A message is only as strong as it is true. These rules are built into the code and checked by tests.</p></div>
+  <ul class="rules">
+    <li><b>No invented experience</b><span>Facts come from one verified profile. Numbers, employers and tools that are not there are blocked.</span></li>
+    <li><b>Say what you really did</b><span>For example <code>integrated an external AI engine</code>, never "built the AI model". A certificate in progress stays in progress.</span></li>
+    <li><b>WhatsApp only with proof</b><span>A phone number is never treated as WhatsApp unless the company's own page says so.</span></li>
+    <li><b>Your click sends</b><span>Nothing is sent automatically. A message counts as sent only when Gmail or WhatsApp confirms it.</span></li>
+    <li><b>Fees with a warning</b><span>A recruiter success fee is your choice: you type the percentage, it is paid only after you start, and the app shows where such fees are not allowed.</span></li>
+    <li><b>Scores that say what they are</b><span>The fit score shows its reasons and gaps. "Correct" in practice means correct on the sample data.</span></li>
+  </ul>
+</div></section>
+
+<section class="block" id="build"><div class="wrap">
+  <div class="head"><div class="eyebrow">Under the hood</div><h2>A small, local system with clean seams.</h2><p class="lead">The core runs on one Windows computer with Python's standard library; an optional WhatsApp add-on uses Node.js. Your data stays in files on your own disk.</p></div>
+  <div class="arch" aria-label="Architecture">
+    <div class="node"><b>Browser</b><span>One HTML file: 22 workspaces, phone layout, no framework.</span></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="node core"><b>Local Python server</b><span>Standard library only. About 13,000 lines in 60 modules. Token and PIN protected.</span></div>
+    <div class="arrow" aria-hidden="true">&rarr;</div>
+    <div class="outs">
+      <div class="node"><b>Your files</b><span>JSON on your disk, a daily backup, an optional SQL Server copy.</span></div>
+      <div class="node"><b>Claude API</b><span>Web search for companies, writing, the tutor and the mock interviewer.</span></div>
+      <div class="node"><b>Gmail and WhatsApp</b><span>Gmail with an App Password. WhatsApp opens the chat ready to send.</span></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><b>Zero install</b><span>No pip packages. It starts with a double-click and opens in the browser.</span></li>
+    <li><b>Tested like a product</b><span>191 unit tests and 797 Playwright browser checks, always on a clean copy, never on real data.</span></li>
+    <li><b>Safe by default</b><span>Phone access off until you set a PIN (PBKDF2 hash, sessions, lockout). Practice SQL runs in a sandbox with no file access.</span></li>
+    <li><b>Costs under control</b><span>Every paid search shows its price first. A monthly limit stops spending. Web searches are counted.</span></li>
+    <li><b>Documents that print right</b><span>Cover letters become PDFs through headless Edge, so the layout is exact.</span></li>
+    <li><b>Data engineering habits</b><span>Deduplication by key, a timeline per company, idempotent imports and a backup every day.</span></li>
+  </ul>
+  <div class="stack" aria-label="Technologies"><span>Python</span><span>SQL Server</span><span>SQLite</span><span>JavaScript</span><span>HTML and CSS</span><span>Claude API</span><span>Gmail SMTP</span><span>Playwright</span><span>Node.js</span></div>
+  <p class="pair-note"><b>How it was built.</b> I designed the product, wrote the rules and the honesty line, and tested it every day in my own search. I built it with Claude Code as my AI pair programmer, which let one engineer ship and test a system this size in weeks.</p>
+</div></section>
+
+<section class="block product honest" id="product"><div class="wrap">
+  <div class="head"><div class="eyebrow">For job seekers</div><h2>Built for my search. Growing into a product.</h2><p class="lead">Many engineers in the Middle East and North Africa look for work in the Gulf and Europe with the same scattered tools. Yalla Hire is built around their reality: WhatsApp next to email, regions that rotate, visas and honest messages.</p></div>
+  <div class="who"><span>Data and software engineers</span><span>Fresh graduates</span><span>Engineers relocating to the Gulf</span><span>Candidates for Italy and Europe</span><span>Career coaches</span></div>
+  <div class="grid">
+    <div class="plan now"><span class="state">Today</span><h3>Personal system</h3><ul><li>Runs on Windows, on your own computer</li><li>Your own Claude key and Gmail App Password</li><li>Profile, CVs and honesty rules set for one person</li></ul></div>
+    <div class="plan"><span class="state">Next</span><h3>Any job seeker</h3><ul><li>Guided setup: your profile, CVs and true facts</li><li>A one-click installer</li><li>English and Arabic interface</li></ul></div>
+    <div class="plan"><span class="state">Later</span><h3>Hosted version</h3><ul><li>No keys to manage, AI included</li><li>Sign in from any device</li><li>Plans for individuals and career coaches</li></ul></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap box">
+  <div><div class="eyebrow">Contact</div><h2 style="margin:10px 0 12px">Want to try it in your own search?</h2>
+    <p class="lead">I am Abdelrahman Elmogy, a Data &amp; Automation Engineer from Cairo, open to roles in the Gulf, Italy and Europe. Try the <a href="demo.html">live demo</a>, or write to me: I am happy to show the full app, or talk about how I build data and automation systems.</p></div>
+  <div class="lines">
+    <div class="line"><span>Abdelrahmannelmogyy22@gmail.com</span><a href="mailto:Abdelrahmannelmogyy22@gmail.com?subject=Yalla%20Hire">Email me</a></div>
+    <div class="line"><span>linkedin.com/in/abdelrahman-elmogyy</span><a href="https://www.linkedin.com/in/abdelrahman-elmogyy" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="line"><span>abdelrahamannelmogyy.github.io</span><a href="https://abdelrahamannelmogyy.github.io/">Portfolio</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Yalla Hire · designed and built by Abdelrahman Elmogy, Cairo, 2026</span><span>All screenshots use sample companies and sample contacts.</span></div></footer>
+</body>
+</html>
