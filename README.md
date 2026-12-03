@@ -7,6 +7,7 @@ It runs on your own computer, and nothing is sent until you press Send.
 
 - **Product page:** https://abdelrahamannelmogyy.github.io/yalla-hire/
 - **Live demo:** https://abdelrahamannelmogyy.github.io/yalla-hire/demo.html
+- **2-minute guided tour:** https://abdelrahamannelmogyy.github.io/yalla-hire/demo.html?tour=1
 
 The live demo runs entirely in your browser with sample companies. Nothing is saved, sent or searched.
 

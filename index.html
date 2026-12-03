@@ -64,6 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:14px;background:var(--panel)}
 .cc{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:6px;background:var(--gold);color:var(--gold-ink);font:700 11.5px var(--mono)}
+.route .chip{transition:opacity .26s ease,transform .26s ease}.route .chip.swap{opacity:0;transform:translateY(-6px)}
 .route small{display:block;margin-top:10px;color:var(--dim);font-size:13px}
 .frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
 .frame .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -179,11 +180,11 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
     <div class="eyebrow">Yalla Hire · built by Abdelrahman Elmogy</div>
     <h1>Run your job search like a <em>data pipeline</em>.</h1>
     <p class="lead">Yalla Hire finds companies and recruiters, writes honest personal messages, prepares every interview and tracks every reply. It runs on your own computer, and nothing is sent until you press Send.</p>
-    <div class="cta"><a class="btn primary" href="demo.html">Try the live demo</a><a class="btn" href="#how">See how it works</a></div>
+    <div class="cta"><a class="btn primary" href="demo.html?tour=1">Watch the 2-minute tour</a><a class="btn" href="demo.html">Explore the live demo</a></div>
     <div class="route" aria-label="Example of today's route">
       <div class="lab">Today's route</div>
       <div class="chips"><span class="chip"><span class="cc">IT</span>Italy · WhatsApp</span><span class="chip"><span class="cc">AE</span>UAE · Emails</span><span class="chip"><span class="cc">US</span>USA · Vacancies</span><span class="chip"><span class="cc">QA</span>Qatar · Recruiters</span></div>
-      <small>Four batches a day, each with its own region. Tomorrow every batch moves to the next country in the list.</small>
+      <small id="routeNote">Four batches a day, each with its own region. Watch: every day each batch moves to the next country.</small>
     </div>
   </div>
   <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Yalla Hire · Today</span></div>
@@ -341,5 +342,14 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap"><span>Yalla Hire · designed and built by Abdelrahman Elmogy, Cairo, 2026</span><span>All screenshots use sample companies and sample contacts.</span></div></footer>
+<script>
+/* Today's route, animated: every few seconds each batch moves to the next country, the way the app rotates them each day. */
+(function(){var R=[["IT","Italy"],["AE","UAE"],["US","USA"],["QA","Qatar"],["SA","Saudi Arabia"],["DE","Germany"],["KW","Kuwait"],["GR","Greece"]],
+  B=["WhatsApp","Emails","Vacancies","Recruiters"],d=0,chips=document.querySelectorAll(".route .chip");
+  if(!chips.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var lab=document.querySelector(".route .lab");
+  setInterval(function(){d++; chips.forEach(function(c,k){c.classList.add("swap"); setTimeout(function(){var r=R[(d+k)%R.length]; c.innerHTML='<span class="cc">'+r[0]+'</span>'+r[1]+' · '+B[k]; c.classList.remove("swap")},260)});
+    if(lab)lab.textContent=d===0?"Today's route":"Day "+(d+1)+" route"},3200)})();
+</script>
 </body>
 </html>

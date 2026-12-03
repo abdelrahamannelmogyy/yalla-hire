@@ -914,10 +914,11 @@ html[data-theme=italia] select option{background:#111915}
 .mark.yhm{background:none!important;box-shadow:none!important;padding:0;overflow:hidden}.mark.yhm img{width:100%;height:100%;display:block}
 .yhbar{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 16px;background:#e2ac4a;color:#16110a;font:600 13.5px Inter,system-ui,sans-serif;text-align:center}
 .yhbar a{color:#16110a;font-weight:700}
+.yhtour{border:0;border-radius:999px;background:#16110a;color:#e2ac4a;font:700 13px Inter,system-ui,sans-serif;padding:5px 12px;cursor:pointer}.yhtour:focus-visible{outline:2px solid #16110a;outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="yhbar" role="note">Live demo with sample companies. Nothing is saved, sent or searched. <a href="index.html">Back to Yalla Hire</a></div>
+<div class="yhbar" role="note">Live demo with sample companies. Nothing is saved, sent or searched. <button id="ytStart" type="button" class="yhtour">Start the tour</button> <a href="index.html">Back to Yalla Hire</a></div>
 <div class="wrap shell">
 <aside class="side" aria-label="Main menu">
   <div class="brand"><div class="mark yhm"><img src="logo.svg" alt=""></div><div><h1>Yalla Hire</h1><small>Live demo · sample data</small></div>
@@ -4642,5 +4643,6 @@ function setTheme(t){document.documentElement.dataset.theme=t; try{localStorage.
 document.querySelectorAll("[data-theme-set]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeSet)));
 setTheme(document.documentElement.dataset.theme||"italia");
 </script>
+<script src="demo-tour.js"></script>
 </body>
 </html>
